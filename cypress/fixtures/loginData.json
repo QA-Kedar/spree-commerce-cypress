@@ -1,0 +1,80 @@
+{
+  "validUser": {
+    "username": "tomsmith",
+    "password": "SuperSecretPassword!",
+    "description": "Standard valid user with full access"
+  },
+  "invalidUsers": [
+    {
+      "id": "wrong_password",
+      "username": "tomsmith",
+      "password": "WrongPassword123",
+      "expectedError": "Your password is invalid!",
+      "description": "Valid username, wrong password"
+    },
+    {
+      "id": "wrong_username",
+      "username": "wronguser@test.com",
+      "password": "SuperSecretPassword!",
+      "expectedError": "Your username is invalid!",
+      "description": "Wrong username, valid password"
+    },
+    {
+      "id": "both_wrong",
+      "username": "fakeuser",
+      "password": "fakepassword",
+      "expectedError": "Your username is invalid!",
+      "description": "Both username and password wrong"
+    },
+    {
+      "id": "empty_username",
+      "username": "",
+      "password": "SuperSecretPassword!",
+      "expectedError": "Your username is invalid!",
+      "description": "Empty username field"
+    },
+    {
+      "id": "empty_password",
+      "username": "tomsmith",
+      "password": "",
+      "expectedError": "Your password is invalid!",
+      "description": "Empty password field"
+    },
+    {
+      "id": "sql_injection",
+      "username": "' OR '1'='1",
+      "password": "' OR '1'='1",
+      "expectedError": "Your username is invalid!",
+      "description": "SQL injection attempt"
+    },
+    {
+      "id": "xss_attempt",
+      "username": "<script>alert('xss')</script>",
+      "password": "test123",
+      "expectedError": "Your username is invalid!",
+      "description": "XSS attack attempt"
+    },
+    {
+      "id": "long_input",
+      "username": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "password": "test123",
+      "expectedError": "Your username is invalid!",
+      "description": "Extremely long username input"
+    }
+  ],
+  "uiValidation": {
+    "expectedTitle": "The Internet",
+    "expectedHeading": "Login Page",
+    "loginButtonText": "Login",
+    "usernameInputType": "text",
+    "passwordInputType": "password",
+    "usernameLabel": "Username",
+    "passwordLabel": "Password"
+  },
+  "messages": {
+    "loginSuccess": "You logged into a secure area!",
+    "logoutSuccess": "You have been logged out",
+    "invalidUsername": "Your username is invalid!",
+    "invalidPassword": "Your password is invalid!"
+  }
+}

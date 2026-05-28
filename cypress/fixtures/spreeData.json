@@ -1,0 +1,19 @@
+{
+  "validUser": {
+    "email": "kedar@email.com",
+    "password": "Test@123",
+    "fullName": "kedar das"
+  },
+  "accountPage": {
+    "path": "/us/en/account",
+    "expectedNameText": "kedar das",
+    "expectedEmailText": "kedar@email.com"
+  },
+  "product": {
+    "name": "Automatic Espresso Machine",
+    "href": "/us/en/products/automatic-espresso-machine",
+    "price": "$879.99",
+    "color": "Matte Black",
+    "quantity": 2
+  }
+}

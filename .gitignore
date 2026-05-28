@@ -1,0 +1,9 @@
+node_modules/
+cypress/screenshots/
+cypress/videos/
+cypress/reports/
+.env.*
+!.env.staging.example
+*.log
+.DS_Store
+Thumbs.db
